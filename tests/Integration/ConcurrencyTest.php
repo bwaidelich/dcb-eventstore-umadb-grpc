@@ -35,6 +35,7 @@ final class ConcurrencyTest extends EventStoreConcurrencyTestBase
     {
         self::$testContainer?->stop();
         self::$testContainer = null;
+        unset($_ENV['DCB_TEST_UMADB_URL']);
         putenv('DCB_TEST_UMADB_URL');
     }
 
@@ -47,7 +48,9 @@ final class ConcurrencyTest extends EventStoreConcurrencyTestBase
                     ->withExposedPorts(50051)
                     ->withWait(new WaitForLog('UmaDB started'))
                     ->start();
-                $umaDBUrl = 'http://' . self::$testContainer->getHost() . ':' . self::$testContainer->getMappedPort(50051);
+                $umaDBUrl = self::$testContainer->getHost() . ':' . self::$testContainer->getMappedPort(50051);
+                // Composer only passes variables on to child processes that are also part of $_ENV or $_SERVER
+                $_ENV['DCB_TEST_UMADB_URL'] = $umaDBUrl;
                 putenv('DCB_TEST_UMADB_URL=' . $umaDBUrl);
             }
             self::$eventStore = UmaDbEventStore::create($umaDBUrl);
