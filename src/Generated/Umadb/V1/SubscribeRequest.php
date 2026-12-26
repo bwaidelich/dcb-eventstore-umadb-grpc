@@ -23,7 +23,7 @@ class SubscribeRequest extends \Google\Protobuf\Internal\Message
      */
     protected $query = null;
     /**
-     * The sequence position to start subscribing from (allows resuming a disconnected stream).
+     * The sequence number to start subscribing from (exclusive).
      *
      * Generated from protobuf field <code>optional uint64 after = 2;</code>
      */
@@ -44,7 +44,7 @@ class SubscribeRequest extends \Google\Protobuf\Internal\Message
      *     @type \Umadb\V1\Query $query
      *           The filter criteria for the events you want to listen to.
      *     @type int|string $after
-     *           The sequence position to start subscribing from (allows resuming a disconnected stream).
+     *           The sequence number to start subscribing from (exclusive).
      *     @type int $batch_size
      *           The maximum number of events to buffer/send in a single stream push.
      * }
@@ -91,7 +91,7 @@ class SubscribeRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The sequence position to start subscribing from (allows resuming a disconnected stream).
+     * The sequence number to start subscribing from (exclusive).
      *
      * Generated from protobuf field <code>optional uint64 after = 2;</code>
      * @return int|string
@@ -112,7 +112,7 @@ class SubscribeRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The sequence position to start subscribing from (allows resuming a disconnected stream).
+     * The sequence number to start subscribing from (exclusive).
      *
      * Generated from protobuf field <code>optional uint64 after = 2;</code>
      * @param int|string $var

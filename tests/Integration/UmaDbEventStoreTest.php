@@ -76,6 +76,37 @@ final class UmaDbEventStoreTest extends EventStoreTestBase
         $testContainer->stop();
     }
 
+    public function test_read_fails_if_the_server_responds_with_an_error(): void
+    {
+        $certDir = self::getCertificatesPath();
+
+        $testContainer = new GenericContainer('umadb/umadb')
+            ->withExposedPorts(50051)
+            ->withEnvironment([
+                'UMADB_API_KEY' => 'test-secret-key',
+                'UMADB_TLS_CERT' => '/certs/server-cert.pem',
+                'UMADB_TLS_KEY' => '/certs/server-key.pem',
+            ])
+            ->withMount($certDir, '/certs')
+            ->withWait(new WaitForLog('UmaDB started'))
+            ->start();
+
+        try {
+            $eventStore = UmaDbEventStore::create(
+                $testContainer->getHost() . ':' . $testContainer->getMappedPort(50051),
+                apiKey: 'wrong-key',
+                caPath: $certDir . '/server-cert.pem',
+                clock: $this->getTestClock()
+            );
+
+            $this->expectException(\RuntimeException::class);
+            $this->expectExceptionMessage('Read failed');
+            iterator_to_array($eventStore->read(Query::all()));
+        } finally {
+            $testContainer->stop();
+        }
+    }
+
     public function test_connection_with_tls_credentials(): void
     {
         $certDir = self::getCertificatesPath();

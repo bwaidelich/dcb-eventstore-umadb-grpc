@@ -28,6 +28,12 @@ class SequencedEvent extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.umadb.v1.Event event = 2;</code>
      */
     protected $event = null;
+    /**
+     * Optional tracking info given when the event was appended.
+     *
+     * Generated from protobuf field <code>optional .umadb.v1.TrackingInfo tracking_info = 3;</code>
+     */
+    protected $tracking_info = null;
 
     /**
      * Constructor.
@@ -39,6 +45,8 @@ class SequencedEvent extends \Google\Protobuf\Internal\Message
      *           The global, monotonically increasing sequence number of this event in the store.
      *     @type \Umadb\V1\Event $event
      *           The original event data.
+     *     @type \Umadb\V1\TrackingInfo $tracking_info
+     *           Optional tracking info given when the event was appended.
      * }
      */
     public function __construct($data = NULL) {
@@ -104,6 +112,42 @@ class SequencedEvent extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Umadb\V1\Event::class);
         $this->event = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional tracking info given when the event was appended.
+     *
+     * Generated from protobuf field <code>optional .umadb.v1.TrackingInfo tracking_info = 3;</code>
+     * @return \Umadb\V1\TrackingInfo|null
+     */
+    public function getTrackingInfo()
+    {
+        return $this->tracking_info;
+    }
+
+    public function hasTrackingInfo()
+    {
+        return isset($this->tracking_info);
+    }
+
+    public function clearTrackingInfo()
+    {
+        unset($this->tracking_info);
+    }
+
+    /**
+     * Optional tracking info given when the event was appended.
+     *
+     * Generated from protobuf field <code>optional .umadb.v1.TrackingInfo tracking_info = 3;</code>
+     * @param \Umadb\V1\TrackingInfo $var
+     * @return $this
+     */
+    public function setTrackingInfo($var)
+    {
+        GPBUtil::checkMessage($var, \Umadb\V1\TrackingInfo::class);
+        $this->tracking_info = $var;
 
         return $this;
     }

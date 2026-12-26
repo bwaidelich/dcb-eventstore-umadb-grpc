@@ -56,6 +56,12 @@ class ErrorType
      * Generated from protobuf enum <code>INVALID_ARGUMENT = 6;</code>
      */
     const INVALID_ARGUMENT = 6;
+    /**
+     * The request was cancelled by the server.
+     *
+     * Generated from protobuf enum <code>CANCELLED_BY_SERVER = 7;</code>
+     */
+    const CANCELLED_BY_SERVER = 7;
 
     private static $valueToName = [
         self::IO => 'IO',
@@ -65,6 +71,7 @@ class ErrorType
         self::INTERNAL => 'INTERNAL',
         self::AUTHENTICATION => 'AUTHENTICATION',
         self::INVALID_ARGUMENT => 'INVALID_ARGUMENT',
+        self::CANCELLED_BY_SERVER => 'CANCELLED_BY_SERVER',
     ];
 
     public static function name($value)
