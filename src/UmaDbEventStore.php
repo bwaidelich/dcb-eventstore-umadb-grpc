@@ -92,6 +92,7 @@ final readonly class UmaDbEventStore implements EventStore
 
         if ($options !== null) {
             if ($options->from !== null) {
+                // Not using the newer "after" field because servers before v0.8.1 silently ignore it
                 $request->setStart($options->from->value);
             }
             if ($options->backwards) {
@@ -101,13 +102,19 @@ final readonly class UmaDbEventStore implements EventStore
                 $request->setLimit($options->limit);
             }
         }
+        $call = $this->client->Read($request, $this->getCallMetadata());
         /** @var ReadResponse[] $responses */
-        $responses = $this->client->Read($request, $this->getCallMetadata())->responses();
-        return SequencedEvents::create(static function () use ($responses) {
+        $responses = $call->responses();
+        return SequencedEvents::create(static function () use ($call, $responses) {
             foreach ($responses as $response) {
                 foreach ($response->getEvents() as $sequencedEventProto) {
                     yield self::convertEvent($sequencedEventProto);
                 }
+            }
+            // The stream also ends if the server cancels it (e.g. on shutdown), so without this check a partial result would look complete
+            $status = $call->getStatus();
+            if ($status->code !== \Grpc\STATUS_OK) {
+                throw new RuntimeException(sprintf('Read failed (code: %d): %s', $status->code, $status->details));
             }
         });
     }

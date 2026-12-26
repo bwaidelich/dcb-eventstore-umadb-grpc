@@ -92,4 +92,19 @@ class DCBClient extends \Grpc\BaseStub {
         $metadata, $options);
     }
 
+    /**
+     * Returns information about the server (crate version string and protocol version number).
+     * @param \Umadb\V1\ServerInfoRequest $argument input argument
+     * @param array $metadata metadata
+     * @param array $options call options
+     * @return \Grpc\UnaryCall<\Umadb\V1\ServerInfoResponse>
+     */
+    public function GetServerInfo(\Umadb\V1\ServerInfoRequest $argument,
+      $metadata = [], $options = []) {
+        return $this->_simpleRequest('/umadb.v1.DCB/GetServerInfo',
+        $argument,
+        ['\Umadb\V1\ServerInfoResponse', 'decode'],
+        $metadata, $options);
+    }
+
 }

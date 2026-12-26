@@ -23,7 +23,7 @@ class TrackingInfo extends \Google\Protobuf\Internal\Message
      */
     protected $source = '';
     /**
-     * The sequence position up to which the source has successfully processed.
+     * The sequence number up to which the source has successfully processed.
      *
      * Generated from protobuf field <code>uint64 position = 2;</code>
      */
@@ -38,7 +38,7 @@ class TrackingInfo extends \Google\Protobuf\Internal\Message
      *     @type string $source
      *           The unique identifier of the consumer, projection, or system tracking the events.
      *     @type int|string $position
-     *           The sequence position up to which the source has successfully processed.
+     *           The sequence number up to which the source has successfully processed.
      * }
      */
     public function __construct($data = NULL) {
@@ -73,7 +73,7 @@ class TrackingInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The sequence position up to which the source has successfully processed.
+     * The sequence number up to which the source has successfully processed.
      *
      * Generated from protobuf field <code>uint64 position = 2;</code>
      * @return int|string
@@ -84,7 +84,7 @@ class TrackingInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The sequence position up to which the source has successfully processed.
+     * The sequence number up to which the source has successfully processed.
      *
      * Generated from protobuf field <code>uint64 position = 2;</code>
      * @param int|string $var
