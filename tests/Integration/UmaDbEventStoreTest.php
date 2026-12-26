@@ -7,6 +7,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use Testcontainers\Container\GenericContainer;
 use Testcontainers\Container\StartedTestContainer;
 use Testcontainers\Wait\WaitForLog;
+use Wwwision\DCBEventStore\AppendCondition\AppendCondition;
 use Wwwision\DCBEventStore\Event\Event;
 use Wwwision\DCBEventStore\Query\Query;
 use Wwwision\DCBEventStore\Tests\Integration\EventStoreTestBase;
@@ -105,6 +106,22 @@ final class UmaDbEventStoreTest extends EventStoreTestBase
         } finally {
             $testContainer->stop();
         }
+    }
+
+    public function test_append_does_not_report_a_violated_condition_if_the_server_is_unreachable(): void
+    {
+        $eventStore = UmaDbEventStore::create('127.0.0.1:1');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Append failed');
+        $eventStore->append(Event::create(type: 'SomeEventType', data: ''), AppendCondition::create(Query::all()));
+    }
+
+    public function test_head_fails_if_the_server_is_unreachable(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Failed to determine the head');
+        UmaDbEventStore::create('127.0.0.1:1')->head();
     }
 
     public function test_connection_with_tls_credentials(): void

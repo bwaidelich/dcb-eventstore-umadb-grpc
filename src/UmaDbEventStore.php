@@ -10,8 +10,11 @@ use Psr\Clock\ClockInterface;
 use RuntimeException;
 use Umadb\V1\AppendCondition as UmadbAppendCondition;
 use Umadb\V1\AppendRequest;
+use Umadb\V1\AppendResponse;
 use Umadb\V1\DCBClient;
 use Umadb\V1\Event as UmadbEvent;
+use Umadb\V1\HeadRequest;
+use Umadb\V1\HeadResponse;
 use Umadb\V1\MetadataEntry;
 use Umadb\V1\QueryItem;
 use Umadb\V1\Query as UmadbQuery;
@@ -119,12 +122,23 @@ final readonly class UmaDbEventStore implements EventStore
         });
     }
 
-    public function append(Event|Events $events, ?AppendCondition $condition = null): void
+    public function head(): SequencePosition|null
+    {
+        [$response, $status] = $this->client->Head(new HeadRequest(), $this->getCallMetadata())->wait();
+        if ($status->code !== \Grpc\STATUS_OK) {
+            throw new RuntimeException(sprintf('Failed to determine the head (code: %d): %s', $status->code, $status->details));
+        }
+        Assert::isInstanceOf($response, HeadResponse::class);
+        return $response->hasPosition() ? SequencePosition::fromInteger((int) $response->getPosition()) : null;
+    }
+
+    public function append(Event|Events $events, ?AppendCondition $condition = null): SequencePosition
     {
         $request = new AppendRequest();
         if ($events instanceof Event) {
             $events = Events::fromArray([$events]);
         }
+        Assert::minCount($events, 1, 'At least one event is required to append');
         $eventProtos = [];
         foreach ($events as $event) {
             $metadataEntries = [];
@@ -155,9 +169,10 @@ final readonly class UmaDbEventStore implements EventStore
             $request->setCondition($conditionProto);
         }
 
-        [$_, $status] = $this->client->Append($request, $this->getCallMetadata())->wait();
+        [$response, $status] = $this->client->Append($request, $this->getCallMetadata())->wait();
         if ($status->code !== \Grpc\STATUS_OK) {
-            if ($condition !== null) {
+            // Other errors, e.g. an unreachable server, must not be mistaken for a violated condition
+            if ($condition !== null && $status->code === \Grpc\STATUS_FAILED_PRECONDITION) {
                 if ($condition->after !== null) {
                     throw ConditionalAppendFailed::becauseMatchingEventsExistAfterSequencePosition($condition->after);
                 }
@@ -165,6 +180,8 @@ final readonly class UmaDbEventStore implements EventStore
             }
             throw new RuntimeException(sprintf('Append failed (code: %d): %s', $status->code, $status->details));
         }
+        Assert::isInstanceOf($response, AppendResponse::class);
+        return SequencePosition::fromInteger((int) $response->getPosition());
     }
 
     /**
