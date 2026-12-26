@@ -35,7 +35,7 @@
     "squizlabs/php_codesniffer": "^4.0.x-dev",
     "phpunit/phpunit": "^12",
     "brianium/paratest": "^7",
-    "testcontainers/testcontainers": "1.0.3"
+    "testcontainers/testcontainers": "^1.2"
   },
   "autoload": {
     "psr-4": {

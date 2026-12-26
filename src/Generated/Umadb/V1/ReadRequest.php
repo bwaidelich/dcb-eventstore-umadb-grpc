@@ -10,34 +10,55 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
+ * Request parameters for querying historical events from the store.
+ *
  * Generated from protobuf message <code>umadb.v1.ReadRequest</code>
  */
 class ReadRequest extends \Google\Protobuf\Internal\Message
 {
     /**
+     * The filter criteria to apply. If omitted, all events are returned.
+     *
      * Generated from protobuf field <code>optional .umadb.v1.Query query = 1;</code>
      */
     protected $query = null;
     /**
+     * The sequence number to begin reading from (inclusive). Will be deprecated in a future version. Use `after` instead.
+     *
      * Generated from protobuf field <code>optional uint64 start = 2;</code>
      */
     protected $start = null;
     /**
+     * If true, reads events in reverse order (from newest to oldest).
+     *
      * Generated from protobuf field <code>optional bool backwards = 3;</code>
      */
     protected $backwards = null;
     /**
+     * The maximum number of events to return in the entire read operation.
+     *
      * Generated from protobuf field <code>optional uint32 limit = 4;</code>
      */
     protected $limit = null;
     /**
-     * Generated from protobuf field <code>optional bool subscribe = 5;</code>
+     * Deprecated: Use the separate Subscribe RPC instead for streaming new events.
+     *
+     * Generated from protobuf field <code>optional bool subscribe = 5 [deprecated = true];</code>
+     * @deprecated
      */
     protected $subscribe = null;
     /**
+     * The maximum number of events to include in a single response chunk/batch.
+     *
      * Generated from protobuf field <code>optional uint32 batch_size = 6;</code>
      */
     protected $batch_size = null;
+    /**
+     * The sequence number to begin reading (exclusive).
+     *
+     * Generated from protobuf field <code>optional uint64 after = 7;</code>
+     */
+    protected $after = null;
 
     /**
      * Constructor.
@@ -46,11 +67,19 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Umadb\V1\Query $query
+     *           The filter criteria to apply. If omitted, all events are returned.
      *     @type int|string $start
+     *           The sequence number to begin reading from (inclusive). Will be deprecated in a future version. Use `after` instead.
      *     @type bool $backwards
+     *           If true, reads events in reverse order (from newest to oldest).
      *     @type int $limit
+     *           The maximum number of events to return in the entire read operation.
      *     @type bool $subscribe
+     *           Deprecated: Use the separate Subscribe RPC instead for streaming new events.
      *     @type int $batch_size
+     *           The maximum number of events to include in a single response chunk/batch.
+     *     @type int|string $after
+     *           The sequence number to begin reading (exclusive).
      * }
      */
     public function __construct($data = NULL) {
@@ -59,6 +88,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The filter criteria to apply. If omitted, all events are returned.
+     *
      * Generated from protobuf field <code>optional .umadb.v1.Query query = 1;</code>
      * @return \Umadb\V1\Query|null
      */
@@ -78,6 +109,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The filter criteria to apply. If omitted, all events are returned.
+     *
      * Generated from protobuf field <code>optional .umadb.v1.Query query = 1;</code>
      * @param \Umadb\V1\Query $var
      * @return $this
@@ -91,6 +124,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The sequence number to begin reading from (inclusive). Will be deprecated in a future version. Use `after` instead.
+     *
      * Generated from protobuf field <code>optional uint64 start = 2;</code>
      * @return int|string
      */
@@ -110,6 +145,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The sequence number to begin reading from (inclusive). Will be deprecated in a future version. Use `after` instead.
+     *
      * Generated from protobuf field <code>optional uint64 start = 2;</code>
      * @param int|string $var
      * @return $this
@@ -123,6 +160,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * If true, reads events in reverse order (from newest to oldest).
+     *
      * Generated from protobuf field <code>optional bool backwards = 3;</code>
      * @return bool
      */
@@ -142,6 +181,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * If true, reads events in reverse order (from newest to oldest).
+     *
      * Generated from protobuf field <code>optional bool backwards = 3;</code>
      * @param bool $var
      * @return $this
@@ -155,6 +196,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The maximum number of events to return in the entire read operation.
+     *
      * Generated from protobuf field <code>optional uint32 limit = 4;</code>
      * @return int
      */
@@ -174,6 +217,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The maximum number of events to return in the entire read operation.
+     *
      * Generated from protobuf field <code>optional uint32 limit = 4;</code>
      * @param int $var
      * @return $this
@@ -187,31 +232,45 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>optional bool subscribe = 5;</code>
+     * Deprecated: Use the separate Subscribe RPC instead for streaming new events.
+     *
+     * Generated from protobuf field <code>optional bool subscribe = 5 [deprecated = true];</code>
      * @return bool
+     * @deprecated
      */
     public function getSubscribe()
     {
+        if (isset($this->subscribe)) {
+            @trigger_error('subscribe is deprecated.', E_USER_DEPRECATED);
+        }
         return isset($this->subscribe) ? $this->subscribe : false;
     }
 
     public function hasSubscribe()
     {
+        if (isset($this->subscribe)) {
+            @trigger_error('subscribe is deprecated.', E_USER_DEPRECATED);
+        }
         return isset($this->subscribe);
     }
 
     public function clearSubscribe()
     {
+        @trigger_error('subscribe is deprecated.', E_USER_DEPRECATED);
         unset($this->subscribe);
     }
 
     /**
-     * Generated from protobuf field <code>optional bool subscribe = 5;</code>
+     * Deprecated: Use the separate Subscribe RPC instead for streaming new events.
+     *
+     * Generated from protobuf field <code>optional bool subscribe = 5 [deprecated = true];</code>
      * @param bool $var
      * @return $this
+     * @deprecated
      */
     public function setSubscribe($var)
     {
+        @trigger_error('subscribe is deprecated.', E_USER_DEPRECATED);
         GPBUtil::checkBool($var);
         $this->subscribe = $var;
 
@@ -219,6 +278,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The maximum number of events to include in a single response chunk/batch.
+     *
      * Generated from protobuf field <code>optional uint32 batch_size = 6;</code>
      * @return int
      */
@@ -238,6 +299,8 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * The maximum number of events to include in a single response chunk/batch.
+     *
      * Generated from protobuf field <code>optional uint32 batch_size = 6;</code>
      * @param int $var
      * @return $this
@@ -246,6 +309,42 @@ class ReadRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint32($var);
         $this->batch_size = $var;
+
+        return $this;
+    }
+
+    /**
+     * The sequence number to begin reading (exclusive).
+     *
+     * Generated from protobuf field <code>optional uint64 after = 7;</code>
+     * @return int|string
+     */
+    public function getAfter()
+    {
+        return isset($this->after) ? $this->after : 0;
+    }
+
+    public function hasAfter()
+    {
+        return isset($this->after);
+    }
+
+    public function clearAfter()
+    {
+        unset($this->after);
+    }
+
+    /**
+     * The sequence number to begin reading (exclusive).
+     *
+     * Generated from protobuf field <code>optional uint64 after = 7;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setAfter($var)
+    {
+        GPBUtil::checkUint64($var);
+        $this->after = $var;
 
         return $this;
     }
