@@ -22,9 +22,9 @@
   "require": {
     "php": ">=8.4",
     "ext-grpc": "*",
-    "webmozart/assert": "^1.11",
+    "webmozart/assert": "^1.11 || ^2",
     "guzzlehttp/guzzle": "^7",
-    "wwwision/dcb-eventstore": "^5",
+    "wwwision/dcb-eventstore": "^6.0",
     "psr/clock": "^1.0",
     "google/protobuf": "^4.33",
     "grpc/grpc": "^1.74"
